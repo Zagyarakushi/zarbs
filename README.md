@@ -1,6 +1,8 @@
 # Zagyarakushi's Auto-Rice Bootstrapping Scripts (ZARBS) forked from LARBS
 
-I have added my own installation and setup script to testing folder and changed larbs.sh to work on Void Linux.
+ALPHA STAGE! DO NOT RUN! IF YOU ABSOLUTELY HAVE TO RUN SOMETHING THEN RUN THE SCRIPTS IN testing FOLDER!
+
+I have added my own installation and setup script to testing folder and changed larbs.sh (zarbs.sh) to work on Void Linux.
 
 # Luke's Auto-Rice Bootstrapping Scripts (LARBS)
 
