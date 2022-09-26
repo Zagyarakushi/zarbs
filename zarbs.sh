@@ -74,37 +74,6 @@ adduserandpass() {
 	unset pass1 pass2
 }
 
-refreshkeys() {
-	case "$(readlink -f /sbin/init)" in
-	*systemd*)
-		whiptail --infobox "Refreshing Void Keyring..." 7 40
-		xbps --noconfirm -S archlinux-keyring >/dev/null 2>&1
-		;;
-	*)
-		whiptail --infobox "Enabling Void Repositories..." 7 40
-		if ! grep -q "^\[universe\]" /etc/xbps.conf; then
-			echo "[universe]
-Server = https://universe.artixlinux.org/\$arch
-Server = https://mirror1.artixlinux.org/universe/\$arch
-Server = https://mirror.pascalpuffke.de/artix-universe/\$arch
-Server = https://artixlinux.qontinuum.space/artixlinux/universe/os/\$arch
-Server = https://mirror1.cl.netactuate.com/artix/universe/\$arch
-Server = https://ftp.crifo.org/artix-universe/" >>/etc/xbps.conf
-			xbps -Sy --noconfirm >/dev/null 2>&1
-		fi
-		xbps --noconfirm --needed -S \
-			artix-keyring artix-archlinux-support >/dev/null 2>&1
-		for repo in extra community; do
-			grep -q "^\[$repo\]" /etc/xbps.conf ||
-				echo "[$repo]
-Include = /etc/xbps.d/mirrorlist-arch" >>/etc/xbps.conf
-		done
-		xbps -Sy >/dev/null 2>&1
-		xbps-key --populate archlinux >/dev/null 2>&1
-		;;
-	esac
-}
-
 manualinstall() {
 	# Installs $1 manually. Used only for AUR helper here.
 	# Should be run after repodir is created and var is set.
@@ -225,10 +194,6 @@ usercheck || error "User exited."
 preinstallmsg || error "User exited."
 
 ### The rest of the script requires no user input.
-
-# Refresh Void keyrings.
-refreshkeys ||
-	error "Error automatically refreshing Void keyring. Consider doing so manually."
 
 for x in curl ca-certificates base-devel git ntp oksh; do
 	whiptail --title "ZARBS Installation" \
