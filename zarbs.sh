@@ -28,7 +28,7 @@ welcomemsg() {
 
 	whiptail --title "Important Note!" --yes-button "All ready!" \
 		--no-button "Return..." \
-		--yesno "Be sure the computer you are using has current xbps updates and refreshed Arch keyrings.\\n\\nIf it does not, the installation of some programs might fail." 8 70
+		--yesno "Be sure the computer you are using has current xbps updates and refreshed Void keyrings.\\n\\nIf it does not, the installation of some programs might fail." 8 70
 }
 
 getuserandpass() {
@@ -77,11 +77,11 @@ adduserandpass() {
 refreshkeys() {
 	case "$(readlink -f /sbin/init)" in
 	*systemd*)
-		whiptail --infobox "Refreshing Arch Keyring..." 7 40
+		whiptail --infobox "Refreshing Void Keyring..." 7 40
 		xbps --noconfirm -S archlinux-keyring >/dev/null 2>&1
 		;;
 	*)
-		whiptail --infobox "Enabling Arch Repositories..." 7 40
+		whiptail --infobox "Enabling Void Repositories..." 7 40
 		if ! grep -q "^\[universe\]" /etc/xbps.conf; then
 			echo "[universe]
 Server = https://universe.artixlinux.org/\$arch
@@ -208,9 +208,9 @@ finalize() {
 
 ### This is how everything happens in an intuitive format and order.
 
-# Check if user is root on Arch distro. Install whiptail.
+# Check if user is root on Void distro. Install whiptail.
 xbps --noconfirm --needed -Sy libnewt ||
-	error "Are you sure you're running this as the root user, are on an Arch-based distribution and have an internet connection?"
+	error "Are you sure you're running this as the root user, are on an Void-based distribution and have an internet connection?"
 
 # Welcome user and pick dotfiles.
 welcomemsg || error "User exited."
@@ -226,9 +226,9 @@ preinstallmsg || error "User exited."
 
 ### The rest of the script requires no user input.
 
-# Refresh Arch keyrings.
+# Refresh Void keyrings.
 refreshkeys ||
-	error "Error automatically refreshing Arch keyring. Consider doing so manually."
+	error "Error automatically refreshing Void keyring. Consider doing so manually."
 
 for x in curl ca-certificates base-devel git ntp zsh; do
 	whiptail --title "ZARBS Installation" \
