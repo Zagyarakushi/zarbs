@@ -180,10 +180,6 @@ adduserandpass || error "Error adding username and/or password."
 trap 'rm -f /etc/sudoers.d/larbs-temp' HUP INT QUIT TERM PWR EXIT
 echo "%wheel ALL=(ALL) NOPASSWD: ALL" >/etc/sudoers.d/larbs-temp
 
-# Make xbps colorful, concurrent downloads and Pacman eye-candy.
-grep -q "ILoveCandy" /etc/xbps.conf || sed -i "/#VerbosePkgLists/a ILoveCandy" /etc/xbps.conf
-sed -Ei "s/^#(ParallelDownloads).*/\1 = 5/;/^#Color$/s/#//" /etc/xbps.conf
-
 # Use all cores for compilation.
 sed -i "s/-j2/-j$(nproc)/;/^#MAKEFLAGS/s/^#//" /etc/makepkg.conf
 
