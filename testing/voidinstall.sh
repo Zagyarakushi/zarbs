@@ -46,7 +46,7 @@ mkdir /mnt/home
 mount $BOOTPARTITION /mnt/boot
 mount /dev/mapper/lvmpool-home /mnt/home
 
-xbps-install -Sy --repository=https://alpha.de.repo.voidlinux.org/current/musl -r /mnt base-minimal lvm2 cryptsetup grub-x86_64-efi neovim NetworkManager elogind eudev e2fsprogs usbutils pciutils mdocml linux kbd iputils iproute2 ncurses bash fish-shell dbus-elogind dbus-elogind-libs dbus-elogind-x11 polkit git opendoas # I use base-minimal and add required packages myself. You may or may not need these packages. Note that sudo is not included.
+xbps-install -Sy --repository=https://alpha.de.repo.voidlinux.org/current/musl -r /mnt base-minimal lvm2 cryptsetup grub-x86_64-efi neovim NetworkManager elogind eudev e2fsprogs usbutils pciutils mdocml linux kbd iputils iproute2 ncurses bash oksh dbus-elogind dbus-elogind-libs dbus-elogind-x11 polkit git opendoas # I use base-minimal and add required packages myself. You may or may not need these packages. Note that sudo is not included.
 
 sed -i 's/022/077/g' /mnt/etc/profile # Change umask for better security. I never had any problems with this but if you have any permission related problem then this might be it.
 
