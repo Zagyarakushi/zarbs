@@ -1,20 +1,19 @@
 #!/bin/sh
 
-# Luke's Auto Rice Boostrapping Script (LARBS)
-# by Luke Smith <luke@lukesmith.xyz>
+# Luke's Auto Rice Boostrapping Script (LARBS) forked by Zagyarakushi
+# by Luke Smith <luke@lukesmith.xyz> and Zagyarakushi
 # License: GNU GPLv3
 
 ### OPTIONS AND VARIABLES ###
 
-dotfilesrepo="https://github.com/lukesmithxyz/voidrice.git"
-progsfile="https://raw.githubusercontent.com/LukeSmithxyz/LARBS/master/progs.csv"
-aurhelper="yay"
+dotfilesrepo="https://gitlab.com/zagyarakushi/myrice.git"
+progsfile="https://gitlab.com/zagyarakushi/zarbs/-/raw/master/progs.csv"
 repobranch="master"
 
 ### FUNCTIONS ###
 
 installpkg() {
-	pacman --noconfirm --needed -S "$1" >/dev/null 2>&1
+	xbps-install -Sy "$1" >/dev/null 2>&1
 }
 
 error() {
