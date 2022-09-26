@@ -5,58 +5,58 @@ USER=""
 
 # Install programs
 # These are what I use and you probably want to change this one massive line of list of programs.
-xbps-install -S -y void-repo-nonfree
+xbps-install -Sy void-repo-nonfree
 
 # Media
-xbps-install -S -y pipewire libspa-bluetooth mpv yt-dlp ffmpeg pipe-viewer pulsemixer ncmpcpp mpd cmus mpc newsboat sxiv
+xbps-install -Sy pipewire libspa-bluetooth mpv yt-dlp ffmpeg pipe-viewer pulsemixer ncmpcpp mpd cmus mpc newsboat sxiv
 
 # Graphics driver
-xbps-install -S -y mesa mesa-dri vulkan-loader mesa-vaapi mesa-vdpa vdpauinfo libva-utils libva-vdpau-driver xf86-video-amdgpu mesa-vulkan-radeon intel-video-accel mesa-vulkan-intel xf86-video-intel
+xbps-install -Sy mesa mesa-dri vulkan-loader mesa-vaapi mesa-vdpa vdpauinfo libva-utils libva-vdpau-driver xf86-video-amdgpu mesa-vulkan-radeon intel-video-accel mesa-vulkan-intel xf86-video-intel
 
 # Brwosers
-xbps-install -S -y firefox chromium netsurf w3m lynx torbrowser-launcher
+xbps-install -Sy firefox chromium netsurf w3m lynx torbrowser-launcher
 
 # Android stuff
-xbps-install -S -y android-tools simple-mtpfs android-udev-rules
+xbps-install -Sy android-tools simple-mtpfs android-udev-rules
 
 # Printer
-xbps-install -S -y cups cups-filters sane gutenprint
+xbps-install -Sy cups cups-filters sane gutenprint
 
 # Input method
-xbps-install -S -y fcitx fcitx-mozc fcitx-configtool libfcitx-gtk3 libfcitx-gtk libfcitx
+xbps-install -Sy fcitx fcitx-mozc fcitx-configtool libfcitx-gtk3 libfcitx-gtk libfcitx
 
 # Hostname resolution
-xbps-install -S -y avahi avahi-utils nss-mdns nsss mDNSResponder
+xbps-install -Sy avahi avahi-utils nss-mdns nsss mDNSResponder
 
 # Bluetooth
-xbps-install -S -y bluez
+xbps-install -Sy bluez
 
 # To compile suckless tool
-xbps-install -S -y  pkg-config libX11-devel libXft-devel libXinerama-devel libXrandr-devel make tcc gcc libgcc-devel musl musl-devel glib glib-devel
+xbps-install -Sy  pkg-config libX11-devel libXft-devel libXinerama-devel libXrandr-devel make tcc gcc libgcc-devel musl musl-devel glib glib-devel
 
 # Fonts
-xbps-install -S -y noto-fonts-cjk noto-fonts-emoji noto-fonts-ttf noto-fonts-ttf-extra font-awesome
+xbps-install -Sy noto-fonts-cjk noto-fonts-emoji noto-fonts-ttf noto-fonts-ttf-extra font-awesome
 
 # Office
-xbps-install -S -y libreoffice texlive-bin
+xbps-install -Sy libreoffice texlive-bin
 
 # Image editors
-xbps-install -S -y gimp inkskape krita
+xbps-install -Sy gimp inkskape krita
 
 # Virtual machine
-xbps-install -S -y virt-manager virt-manager-tools libvirt qemu
+xbps-install -Sy virt-manager virt-manager-tools libvirt qemu
 
 # xorg
-xbps-install -S -y xorg-minimal
+xbps-install -Sy xorg-minimal
 
 # Text editor
-xbps-install -S -y emacs-gtk3 neovim sam
+xbps-install -Sy emacs-gtk3 neovim sam
 
 # Password managers
-xbps-install -S -y keepassxc pass
+xbps-install -Sy keepassxc pass
 
 # Misc
-xbps-install -S -y htop calcurse wget curl cmatrix neofetch dunst dosfstools libnotify exfat-utils ntfs-3g maim xclip socklog-void ntp  snooze xset xsetroot man-db setxkbmap xdg-user-dirs xrandr xss-lock unzip unrar intel-ucode ufw arandr xdpyinfo redshift man-pages man-pages-posix xdotool xrdb tmux xwallpaper unclutter-xfixes atool picom aria2 python3-pip libinput less openssh flatpak xdg-user-dirs-gtk xdg-desktop-portal xdg-desktop-portal-gtk python3-distro python3-magic libcaca python3-dbus libinput-gestures tlp-rdw smartmontools acpilight
+xbps-install -Sy htop calcurse wget curl cmatrix neofetch dunst dosfstools libnotify exfat-utils ntfs-3g maim xclip socklog-void ntp  snooze xset xsetroot man-db setxkbmap xdg-user-dirs xrandr xss-lock unzip unrar intel-ucode ufw arandr xdpyinfo redshift man-pages man-pages-posix xdotool xrdb tmux xwallpaper unclutter-xfixes atool picom aria2 python3-pip libinput less openssh flatpak xdg-user-dirs-gtk xdg-desktop-portal xdg-desktop-portal-gtk python3-distro python3-magic libcaca python3-dbus libinput-gestures tlp-rdw smartmontools acpilight
 
 # Flatpak
 flatpak --user remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
