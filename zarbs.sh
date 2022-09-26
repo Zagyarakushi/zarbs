@@ -28,7 +28,7 @@ welcomemsg() {
 
 	whiptail --title "Important Note!" --yes-button "All ready!" \
 		--no-button "Return..." \
-		--yesno "Be sure the computer you are using has current pacman updates and refreshed Arch keyrings.\\n\\nIf it does not, the installation of some programs might fail." 8 70
+		--yesno "Be sure the computer you are using has current xbps updates and refreshed Arch keyrings.\\n\\nIf it does not, the installation of some programs might fail." 8 70
 }
 
 getuserandpass() {
@@ -78,29 +78,29 @@ refreshkeys() {
 	case "$(readlink -f /sbin/init)" in
 	*systemd*)
 		whiptail --infobox "Refreshing Arch Keyring..." 7 40
-		pacman --noconfirm -S archlinux-keyring >/dev/null 2>&1
+		xbps --noconfirm -S archlinux-keyring >/dev/null 2>&1
 		;;
 	*)
 		whiptail --infobox "Enabling Arch Repositories..." 7 40
-		if ! grep -q "^\[universe\]" /etc/pacman.conf; then
+		if ! grep -q "^\[universe\]" /etc/xbps.conf; then
 			echo "[universe]
 Server = https://universe.artixlinux.org/\$arch
 Server = https://mirror1.artixlinux.org/universe/\$arch
 Server = https://mirror.pascalpuffke.de/artix-universe/\$arch
 Server = https://artixlinux.qontinuum.space/artixlinux/universe/os/\$arch
 Server = https://mirror1.cl.netactuate.com/artix/universe/\$arch
-Server = https://ftp.crifo.org/artix-universe/" >>/etc/pacman.conf
-			pacman -Sy --noconfirm >/dev/null 2>&1
+Server = https://ftp.crifo.org/artix-universe/" >>/etc/xbps.conf
+			xbps -Sy --noconfirm >/dev/null 2>&1
 		fi
-		pacman --noconfirm --needed -S \
+		xbps --noconfirm --needed -S \
 			artix-keyring artix-archlinux-support >/dev/null 2>&1
 		for repo in extra community; do
-			grep -q "^\[$repo\]" /etc/pacman.conf ||
+			grep -q "^\[$repo\]" /etc/xbps.conf ||
 				echo "[$repo]
-Include = /etc/pacman.d/mirrorlist-arch" >>/etc/pacman.conf
+Include = /etc/xbps.d/mirrorlist-arch" >>/etc/xbps.conf
 		done
-		pacman -Sy >/dev/null 2>&1
-		pacman-key --populate archlinux >/dev/null 2>&1
+		xbps -Sy >/dev/null 2>&1
+		xbps-key --populate archlinux >/dev/null 2>&1
 		;;
 	esac
 }
@@ -163,7 +163,7 @@ installationloop() {
 	([ -f "$progsfile" ] && cp "$progsfile" /tmp/progs.csv) ||
 		curl -Ls "$progsfile" | sed '/^#/d' >/tmp/progs.csv
 	total=$(wc -l </tmp/progs.csv)
-	aurinstalled=$(pacman -Qqm)
+	aurinstalled=$(xbps -Qqm)
 	while IFS=, read -r tag program comment; do
 		n=$((n + 1))
 		echo "$comment" | grep -q "^\".*\"$" &&
@@ -209,7 +209,7 @@ finalize() {
 ### This is how everything happens in an intuitive format and order.
 
 # Check if user is root on Arch distro. Install whiptail.
-pacman --noconfirm --needed -Sy libnewt ||
+xbps --noconfirm --needed -Sy libnewt ||
 	error "Are you sure you're running this as the root user, are on an Arch-based distribution and have an internet connection?"
 
 # Welcome user and pick dotfiles.
@@ -249,9 +249,9 @@ adduserandpass || error "Error adding username and/or password."
 trap 'rm -f /etc/sudoers.d/larbs-temp' HUP INT QUIT TERM PWR EXIT
 echo "%wheel ALL=(ALL) NOPASSWD: ALL" >/etc/sudoers.d/larbs-temp
 
-# Make pacman colorful, concurrent downloads and Pacman eye-candy.
-grep -q "ILoveCandy" /etc/pacman.conf || sed -i "/#VerbosePkgLists/a ILoveCandy" /etc/pacman.conf
-sed -Ei "s/^#(ParallelDownloads).*/\1 = 5/;/^#Color$/s/#//" /etc/pacman.conf
+# Make xbps colorful, concurrent downloads and Pacman eye-candy.
+grep -q "ILoveCandy" /etc/xbps.conf || sed -i "/#VerbosePkgLists/a ILoveCandy" /etc/xbps.conf
+sed -Ei "s/^#(ParallelDownloads).*/\1 = 5/;/^#Color$/s/#//" /etc/xbps.conf
 
 # Use all cores for compilation.
 sed -i "s/-j2/-j$(nproc)/;/^#MAKEFLAGS/s/^#//" /etc/makepkg.conf
@@ -266,7 +266,7 @@ installationloop
 
 whiptail --title "ZARBS Installation" \
        --infobox "Finally, installing the newest version of \`libxft\` to enable color emoji in suckless software without crashes." 8 70
-pacman -Qs libxft-git ||
+xbps -Qs libxft-git ||
        yes | sudo -u "$name" $aurhelper -S libxft-git >/dev/null 2>&1
 
 # Install the dotfiles in the user's home directory, but remove .git dir and
@@ -306,7 +306,7 @@ EndSection' >/etc/X11/xorg.conf.d/40-libinput.conf
 # Allow wheel users to sudo with password and allow several system commands
 # (like `shutdown` to run without password).
 echo "%wheel ALL=(ALL:ALL) ALL" >/etc/sudoers.d/00-larbs-wheel-can-sudo
-echo "%wheel ALL=(ALL:ALL) NOPASSWD: /usr/bin/shutdown,/usr/bin/reboot,/usr/bin/systemctl suspend,/usr/bin/wifi-menu,/usr/bin/mount,/usr/bin/umount,/usr/bin/pacman -Syu,/usr/bin/pacman -Syyu,/usr/bin/pacman -Syyu --noconfirm,/usr/bin/loadkeys,/usr/bin/yay,/usr/bin/pacman -Syyuw --noconfirm" >/etc/sudoers.d/01-larbs-cmds-without-password
+echo "%wheel ALL=(ALL:ALL) NOPASSWD: /usr/bin/shutdown,/usr/bin/reboot,/usr/bin/systemctl suspend,/usr/bin/wifi-menu,/usr/bin/mount,/usr/bin/umount,/usr/bin/xbps -Syu,/usr/bin/xbps -Syyu,/usr/bin/xbps -Syyu --noconfirm,/usr/bin/loadkeys,/usr/bin/yay,/usr/bin/xbps -Syyuw --noconfirm" >/etc/sudoers.d/01-larbs-cmds-without-password
 
 # Last message! Install complete!
 finalize
