@@ -86,11 +86,11 @@ gitmakeinstall() {
 	dir="$repodir/$progname"
 	whiptail --title "ZARBS Installation" \
 		--infobox "Installing \`$progname\` ($n of $total) via \`git\` and \`make\`. $(basename "$1") $2" 8 70
-	sudo -u "$name" git -C "$repodir" clone --depth 1 --single-branch \
+	doas -u "$name" git -C "$repodir" clone --depth 1 --single-branch \
 		--no-tags -q "$1" "$dir" ||
 		{
 			cd "$dir" || return 1
-			sudo -u "$name" git pull --force origin master
+			doas -u "$name" git pull --force origin master
 		}
 	cd "$dir" || exit 1
 	make >/dev/null 2>&1
@@ -128,10 +128,10 @@ putgitrepo() {
 	dir=$(mktemp -d)
 	[ ! -d "$2" ] && mkdir -p "$2"
 	chown "$name":wheel "$dir" "$2"
-	sudo -u "$name" git -C "$repodir" clone --depth 1 \
+	doas -u "$name" git -C "$repodir" clone --depth 1 \
 		--single-branch --no-tags -q --recursive -b "$branch" \
 		--recurse-submodules "$1" "$dir"
-	sudo -u "$name" cp -rfT "$dir" "$2"
+	doas -u "$name" cp -rfT "$dir" "$2"
 }
 
 finalize() {
@@ -173,19 +173,19 @@ ntpdate 0.us.pool.ntp.org >/dev/null 2>&1
 
 adduserandpass || error "Error adding username and/or password."
 
-[ -f /etc/sudoers.pacnew ] && cp /etc/sudoers.pacnew /etc/sudoers # Just in case
+[ -f /etc/doasers.pacnew ] && cp /etc/doasers.pacnew /etc/doasers # Just in case
 
-# Allow user to run sudo without password. Since AUR programs must be installed
+# Allow user to run doas without password. Since AUR programs must be installed
 # in a fakeroot environment, this is required for all builds with AUR.
-trap 'rm -f /etc/sudoers.d/larbs-temp' HUP INT QUIT TERM PWR EXIT
-echo "%wheel ALL=(ALL) NOPASSWD: ALL" >/etc/sudoers.d/larbs-temp
+trap 'rm -f /etc/doasers.d/larbs-temp' HUP INT QUIT TERM PWR EXIT
+echo "%wheel ALL=(ALL) NOPASSWD: ALL" >/etc/doasers.d/larbs-temp
 
 # Use all cores for compilation.
 sed -i "s/-j2/-j$(nproc)/;/^#MAKEFLAGS/s/^#//" /etc/makepkg.conf
 
 # The command that does all the installing. Reads the progs.csv file and
 # installs each needed program the way required. Be sure to run this only after
-# the user has been created and has priviledges to run sudo without a password
+# the user has been created and has priviledges to run doas without a password
 # and all build dependencies are installed.
 installationloop
 
@@ -200,9 +200,9 @@ echo "blacklist pcspkr" >/etc/modprobe.d/nobeep.conf
 
 # Make oksh the default shell for the user.
 chsh -s /bin/oksh "$name" >/dev/null 2>&1
-sudo -u "$name" mkdir -p "/home/$name/.cache/oksh/"
-sudo -u "$name" mkdir -p "/home/$name/.config/abook/"
-sudo -u "$name" mkdir -p "/home/$name/.config/mpd/playlists/"
+doas -u "$name" mkdir -p "/home/$name/.cache/oksh/"
+doas -u "$name" mkdir -p "/home/$name/.config/abook/"
+doas -u "$name" mkdir -p "/home/$name/.config/mpd/playlists/"
 
 # dbus UUID must be generated for Artix runit.
 dbus-uuidgen >/var/lib/dbus/machine-id
@@ -220,10 +220,10 @@ echo "export \$(dbus-launch)" >/etc/profile.d/dbus.sh
 	Option "Tapping" "on"
 EndSection' >/etc/X11/xorg.conf.d/40-libinput.conf
 
-# Allow wheel users to sudo with password and allow several system commands
+# Allow wheel users to doas with password and allow several system commands
 # (like `shutdown` to run without password).
-echo "%wheel ALL=(ALL:ALL) ALL" >/etc/sudoers.d/00-larbs-wheel-can-sudo
-echo "%wheel ALL=(ALL:ALL) NOPASSWD: /usr/bin/shutdown,/usr/bin/reboot,/usr/bin/systemctl suspend,/usr/bin/wifi-menu,/usr/bin/mount,/usr/bin/umount,/usr/bin/xbps -Syu,/usr/bin/xbps -Syyu,/usr/bin/xbps -Syyu --noconfirm,/usr/bin/loadkeys,/usr/bin/yay,/usr/bin/xbps -Syyuw --noconfirm" >/etc/sudoers.d/01-larbs-cmds-without-password
+echo "%wheel ALL=(ALL:ALL) ALL" >/etc/doasers.d/00-larbs-wheel-can-doas
+echo "%wheel ALL=(ALL:ALL) NOPASSWD: /usr/bin/shutdown,/usr/bin/reboot,/usr/bin/systemctl suspend,/usr/bin/wifi-menu,/usr/bin/mount,/usr/bin/umount,/usr/bin/xbps -Syu,/usr/bin/xbps -Syyu,/usr/bin/xbps -Syyu --noconfirm,/usr/bin/loadkeys,/usr/bin/yay,/usr/bin/xbps -Syyuw --noconfirm" >/etc/doasers.d/01-larbs-cmds-without-password
 
 # Last message! Install complete!
 finalize
