@@ -144,7 +144,7 @@ finalize() {
 ### This is how everything happens in an intuitive format and order.
 
 # Check if user is root on Void distro. Install whiptail.
-xbps -Sy libnewt ||
+xbps -Sy newt ||
 	error "Are you sure you're running this as the root user, are on an Void-based distribution and have an internet connection?"
 
 # Welcome user and pick dotfiles.
