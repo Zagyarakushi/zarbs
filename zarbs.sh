@@ -173,6 +173,10 @@ ntpdate 0.us.pool.ntp.org >/dev/null 2>&1
 
 adduserandpass || error "Error adding username and/or password."
 
+# Allow user to run doas without password. Since AUR programs must be installed
+# in a fakeroot environment, this is required for all builds with AUR.
+echo "permit nopass :wheel" > /etc/doas.conf
+
 # Use all cores for compilation.
 sed -i "s/-j2/-j$(nproc)/;/^#MAKEFLAGS/s/^#//" /etc/makepkg.conf
 
