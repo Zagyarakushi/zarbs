@@ -173,13 +173,6 @@ ntpdate 0.us.pool.ntp.org >/dev/null 2>&1
 
 adduserandpass || error "Error adding username and/or password."
 
-[ -f /etc/doasers.pacnew ] && cp /etc/doasers.pacnew /etc/doasers # Just in case
-
-# Allow user to run doas without password. Since AUR programs must be installed
-# in a fakeroot environment, this is required for all builds with AUR.
-trap 'rm -f /etc/doasers.d/larbs-temp' HUP INT QUIT TERM PWR EXIT
-echo "%wheel ALL=(ALL) NOPASSWD: ALL" >/etc/doasers.d/larbs-temp
-
 # Use all cores for compilation.
 sed -i "s/-j2/-j$(nproc)/;/^#MAKEFLAGS/s/^#//" /etc/makepkg.conf
 
@@ -204,12 +197,6 @@ doas -u "$name" mkdir -p "/home/$name/.cache/oksh/"
 doas -u "$name" mkdir -p "/home/$name/.config/abook/"
 doas -u "$name" mkdir -p "/home/$name/.config/mpd/playlists/"
 
-# dbus UUID must be generated for Artix runit.
-dbus-uuidgen >/var/lib/dbus/machine-id
-
-# Use system notifications for Brave on Artix
-echo "export \$(dbus-launch)" >/etc/profile.d/dbus.sh
-
 # Enable tap to click
 [ ! -f /etc/X11/xorg.conf.d/40-libinput.conf ] && printf 'Section "InputClass"
         Identifier "libinput touchpad catchall"
@@ -219,11 +206,6 @@ echo "export \$(dbus-launch)" >/etc/profile.d/dbus.sh
 	# Enable left mouse button by tapping
 	Option "Tapping" "on"
 EndSection' >/etc/X11/xorg.conf.d/40-libinput.conf
-
-# Allow wheel users to doas with password and allow several system commands
-# (like `shutdown` to run without password).
-echo "%wheel ALL=(ALL:ALL) ALL" >/etc/doasers.d/00-larbs-wheel-can-doas
-echo "%wheel ALL=(ALL:ALL) NOPASSWD: /usr/bin/shutdown,/usr/bin/reboot,/usr/bin/systemctl suspend,/usr/bin/wifi-menu,/usr/bin/mount,/usr/bin/umount,/usr/bin/xbps -Syu,/usr/bin/xbps -Syyu,/usr/bin/xbps -Syyu --noconfirm,/usr/bin/loadkeys,/usr/bin/yay,/usr/bin/xbps -Syyuw --noconfirm" >/etc/doasers.d/01-larbs-cmds-without-password
 
 # Last message! Install complete!
 finalize
