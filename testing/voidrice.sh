@@ -11,7 +11,7 @@ xbps-install -Sy void-repo-nonfree
 xbps-install -Sy pipewire libspa-bluetooth mpv yt-dlp ffmpeg pipe-viewer pulsemixer ncmpcpp mpd cmus mpc newsboat sxiv
 
 # Graphics driver
-xbps-install -Sy mesa mesa-dri vulkan-loader mesa-vaapi mesa-vdpa vdpauinfo libva-utils libva-vdpau-driver xf86-video-amdgpu mesa-vulkan-radeon intel-video-accel mesa-vulkan-intel xf86-video-intel
+xbps-install -Sy mesa mesa-dri vulkan-loader mesa-vaapi mesa-vdpau vdpauinfo libva-utils libva-vdpau-driver xf86-video-amdgpu mesa-vulkan-radeon intel-video-accel mesa-vulkan-intel xf86-video-intel
 
 # Brwosers
 xbps-install -Sy firefox chromium netsurf w3m lynx torbrowser-launcher
